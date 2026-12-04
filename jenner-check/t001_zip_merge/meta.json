@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_zip_merge",
+  "source_file": "AHT_trajectories.sas",
+  "source_blob_sha": "4155fc3e4064d08757d327f60d99d0bc82681c22",
+  "source_commit": "e2a9cf6a2a8da038ff07087d89b21ffdcdd5b2e0",
+  "notes": "ZIP5 derivation, sort and merge of the cohort with SES variables (lines 33-70); mock datalines replace the P: drive datasets"
+}

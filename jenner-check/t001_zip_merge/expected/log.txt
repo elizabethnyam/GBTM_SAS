@@ -1,0 +1,123 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock stand-ins for the two permanent datasets the original reads from the P: drive */
+5          data h4p_aht_init_cohort2000_2018;
+6            input Patient_Id Zip_Delivery :$10. preterm;
+7            datalines;
+14         ;
+15         run;
+NOTE: DATA WORK.H4P_AHT_INIT_COHORT2000_2018
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.H4P_AHT_INIT_COHORT2000_2018 has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         data SES_variables;
+18           length zip $10;
+19           input zip $ SES_Flag;
+20           datalines;
+24         ;
+25         run;
+NOTE: DATA WORK.SES_VARIABLES
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.SES_VARIABLES has 3 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         DATA h4p_aht_init_cohort2000_2018;
+28         set h4p_aht_init_cohort2000_2018;
+29         zip=substr(Zip_Delivery,1,5);
+30         run;
+NOTE: DATA WORK.H4P_AHT_INIT_COHORT2000_2018
+
+
+NOTE: There were 6 observations read from the data set WORK.H4P_AHT_INIT_COHORT2000_2018.
+NOTE: The data set WORK.H4P_AHT_INIT_COHORT2000_2018 has 6 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32         proc print data=h4p_aht_init_cohort2000_2018 (obs=500);
+33         var Zip_Delivery zip;
+34         run;
+NOTE: PROC PRINT data=WORK.H4P_AHT_INIT_COHORT2000_2018
+
+
+NOTE: There were 6 observations read from the data set WORK.H4P_AHT_INIT_COHORT2000_2018.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+35
+36         proc sort data=h4p_aht_init_cohort2000_2018;
+37         by zip;
+38         run;
+NOTE: PROC SORT data=WORK.H4P_AHT_INIT_COHORT2000_2018
+
+NOTE: There were 6 observations read from the data set WORK.H4P_AHT_INIT_COHORT2000_2018.
+NOTE: The data set WORK.H4P_AHT_INIT_COHORT2000_2018 has 6 observations and 4 variables.
+NOTE: PROC SORT statement used.
+39
+40         proc sort data=SES_variables;
+41         by zip;
+42         run;
+NOTE: PROC SORT data=WORK.SES_VARIABLES
+
+NOTE: There were 3 observations read from the data set WORK.SES_VARIABLES.
+NOTE: The data set WORK.SES_VARIABLES has 3 observations and 2 variables.
+NOTE: PROC SORT statement used.
+43
+44         data AHT_merged;
+45         merge h4p_aht_init_cohort2000_2018 (in=inh4p_aht_init_cohort2000_2018) SES_variables (in=inSES_variables);
+46         by zip;
+47         if inh4p_aht_init_cohort2000_2018 and inSES_variables;
+48         run;
+NOTE: DATA WORK.AHT_MERGED
+
+
+NOTE: There were 6 observations read from the data set WORK.H4P_AHT_INIT_COHORT2000_2018.
+NOTE: There were 3 observations read from the data set WORK.SES_VARIABLES.
+NOTE: The data set WORK.AHT_MERGED has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+49
+50         proc print data=AHT_merged (obs=100);
+51         run;
+NOTE: PROC PRINT data=WORK.AHT_MERGED
+
+
+NOTE: There were 5 observations read from the data set WORK.AHT_MERGED.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52
+53         data AHT_merged;
+54         set AHT_merged;
+55         if SES_Flag=1;
+56         run;
+NOTE: DATA WORK.AHT_MERGED
+
+
+NOTE: There were 5 observations read from the data set WORK.AHT_MERGED.
+NOTE: The data set WORK.AHT_MERGED has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57
+58         proc print data=AHT_merged;
+59         run;
+NOTE: PROC PRINT data=WORK.AHT_MERGED
+
+
+NOTE: There were 4 observations read from the data set WORK.AHT_MERGED.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

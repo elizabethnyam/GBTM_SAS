@@ -1,0 +1,15 @@
+{
+  "_captured_run_id": "r_37aa7e64689740dfa6de36b9a2f2c805",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAJ_MERGED has 12 observations and 7 variables.",
+    "NOTE: Output dataset WORK.PDC_4GROUPS has 5 observations and 12 variables.",
+    "NOTE: There were 5 observations read from the data set WORK.PDC_4GROUPS.",
+    "NOTE: There were 3 observations read from the data set WORK.TRAJ_MERGED."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ]
+}

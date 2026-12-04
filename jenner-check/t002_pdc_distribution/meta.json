@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_pdc_distribution",
+  "source_file": "AHT_trajectories.sas",
+  "source_blob_sha": "4155fc3e4064d08757d327f60d99d0bc82681c22",
+  "source_commit": "e2a9cf6a2a8da038ff07087d89b21ffdcdd5b2e0",
+  "notes": "PROC MEANS percentile distribution of the five PDC intervals and gestational interval coding (lines 92-111); mock PDC rows"
+}
