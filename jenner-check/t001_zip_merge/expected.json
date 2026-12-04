@@ -1,0 +1,15 @@
+{
+  "_captured_run_id": "r_a104dac290cf475f99a5897f250ad048",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.H4P_AHT_INIT_COHORT2000_2018 has 6 observations and 3 variables.",
+    "NOTE: The data set WORK.SES_VARIABLES has 3 observations and 2 variables.",
+    "NOTE: There were 6 observations read from the data set WORK.H4P_AHT_INIT_COHORT2000_2018.",
+    "NOTE: The data set WORK.H4P_AHT_INIT_COHORT2000_2018 has 6 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ]
+}
